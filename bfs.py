@@ -21,29 +21,33 @@ def get_neighbors(grid, pos):
         # Check inside grid bounds and not a wall
         if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != "#":
             neighbors.append((nr,nc))
+
     return neighbors
 
+
 def bfs(grid, start, goal):
+
     if start is None or goal is None:
-        return None
+        return None, 0
+
     if start == goal:
-        return [start]
+        return [start], 1
 
     queue = [(start, [start])]
-    visited = {start}
+    visited = {start} # Set is more efficient O(1) , Instead of list that uses O(n)
 
     while queue:
         current, path = queue.pop(0) # Take oldest item (FIFO)
 
         if current == goal:
-            return path
+            return path, len(visited)
 
         for nxt in get_neighbors(grid, current):
             if nxt not in visited:
                 visited.add(nxt)
                 queue.append((nxt, path + [nxt]))
 
-    return None # No path found 
+    return None, len(visited)  # No path found 
 
 
 if __name__ == "__main__":
@@ -55,12 +59,12 @@ if __name__ == "__main__":
 
     start = find_symbol(sample_grid, "S")
     goal = find_symbol(sample_grid, "G")
-    result = bfs(sample_grid, start , goal)
+    result, visited_count= bfs(sample_grid, start , goal)
 
     print("Start:", start)
     print("Goal:", goal)
     print("Shortest path:", result)
-
+    print("Visited cells:", visited_count)
 
 
 

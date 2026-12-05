@@ -2,6 +2,8 @@
 
 # bfs.py 
 
+from maze import get_valid_neighbors
+
 def find_symbol(grid, target):
     for r in range(len(grid)):
         for c in range(len(grid[0])):
@@ -9,21 +11,21 @@ def find_symbol(grid, target):
                 return (r, c)
     return None
 
-def get_neighbors(grid, pos):
-    r, c = pos
-    rows = len(grid)
-    cols = len(grid[0])
-    directions = [(-1,0), (1,0), (0,-1), (0,1)] # up, down, left , right
-    neighbors = []
-
-    for dr, dc in directions:
-        nr, nc = r + dr, c + dc 
-        # Check inside grid bounds and not a wall
-        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != "#":
-            neighbors.append((nr,nc))
-
-    return neighbors
-
+# def get_neighbors(grid, pos):
+#     r, c = pos
+#     rows = len(grid)
+#     cols = len(grid[0])
+#     directions = [(-1,0), (1,0), (0,-1), (0,1)] # up, down, left , right
+#     neighbors = []
+#
+#     for dr, dc in directions:
+#         nr, nc = r + dr, c + dc 
+#         # Check inside grid bounds and not a wall
+#         if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != "#":
+#             neighbors.append((nr,nc))
+#
+#     return neighbors
+#
 
 def bfs(grid, start, goal):
 
@@ -42,7 +44,7 @@ def bfs(grid, start, goal):
         if current == goal:
             return path, len(visited)
 
-        for nxt in get_neighbors(grid, current):
+        for nxt in get_valid_neighbors(grid, current):
             if nxt not in visited:
                 visited.add(nxt)
                 queue.append((nxt, path + [nxt]))
